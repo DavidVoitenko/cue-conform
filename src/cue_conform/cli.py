@@ -62,9 +62,10 @@ def _write_output(path: Path, text: str, *, force: bool) -> None:
 
 
 def _same_file(first: Path, second: Path) -> bool:
-    return first.resolve() == second.resolve() or (
-        first.exists() and first.samefile(second)
-    )
+    try:
+        return first.samefile(second)
+    except FileNotFoundError:
+        return False
 
 
 def _markers(data: object, timeline: Timeline) -> list[dict]:

@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -68,3 +69,42 @@ class CliTests(unittest.TestCase):
                 status, guide, _ = self.run_cli("guide", language)
                 self.assertEqual(status, 0)
                 self.assertIn("cue-conform map examples/edits.json", guide)
+
+    def test_force_rejects_hard_link_to_either_input(self):
+        with tempfile.TemporaryDirectory(prefix="cue-conform-") as directory:
+            path = Path(directory)
+            edits = path / "edits.json"
+            source = path / "original.srt"
+            edits.write_bytes((SAMPLE / "edits.json").read_bytes())
+            source.write_bytes((SAMPLE / "source.srt").read_bytes())
+            for input_path in (edits, source):
+                with self.subTest(input_path=input_path):
+                    alias = input_path.with_suffix(".alias")
+                    os.link(input_path, alias)
+                    original = input_path.read_bytes()
+                    status, _, error = self.run_cli(
+                        "subtitles", edits, source, "-o", alias, "--force"
+                    )
+                    self.assertEqual(status, 1)
+                    self.assertIn("output would overwrite an input file", error)
+                    self.assertTrue(alias.samefile(input_path))
+                    self.assertEqual(input_path.read_bytes(), original)
+
+    def test_force_rejects_symlink_loop_as_an_output(self):
+        with tempfile.TemporaryDirectory(prefix="cue-conform-") as directory:
+            output = Path(directory) / "loop.srt"
+            try:
+                output.symlink_to(output.name)
+            except (NotImplementedError, OSError):
+                self.skipTest("symbolic links are unavailable")
+            status, _, error = self.run_cli(
+                "subtitles",
+                SAMPLE / "edits.json",
+                SAMPLE / "source.srt",
+                "-o",
+                output,
+                "--force",
+            )
+            self.assertEqual(status, 1)
+            self.assertTrue(error.startswith("cue-conform: "))
+            self.assertTrue(output.is_symlink())

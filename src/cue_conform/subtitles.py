@@ -63,7 +63,7 @@ def _parse_srt(text: str) -> list[_Cue]:
 
     cues = []
     lines = enumerate(text.split("\n"), start=1)
-    for blank, group in groupby(lines, key=lambda line: not line[1].strip()):
+    for blank, group in groupby(lines, key=lambda line: not line[1].strip(" \t")):
         if blank:
             continue
         line_number, index = next(group)

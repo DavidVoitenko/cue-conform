@@ -5,6 +5,17 @@ from cue_conform.subtitles import remap_srt
 
 
 class RemapSrtTests(unittest.TestCase):
+    def test_preserves_nonbreaking_space_as_subtitle_text(self):
+        timeline = Timeline.from_dict({"fps": 30, "source_frames": 120, "edits": []})
+        source = (
+            "1\n00:00:00,000 --> 00:00:01,000\nAbove\n\u00a0\nBelow\n"
+            " \t\n"
+            "2\n00:00:01,000 --> 00:00:02,000\nNext cue\n"
+        )
+        output, stats = remap_srt(source, timeline)
+        self.assertEqual(output, source.replace(" \t\n", "\n"))
+        self.assertEqual(stats["input_cues"], 2)
+
     def test_insertion_splits_cue_and_preserves_multiline_text_and_position(self):
         timeline = Timeline.from_dict(
             {
