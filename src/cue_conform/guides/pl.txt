@@ -1,12 +1,18 @@
 Cue Conform
+===========
 
-Po wstawieniu lub usunięciu ujęć ponownie wykorzystaj istniejący plik SRT i znaczniki kontrolne. Opisuj zmiany w oryginalnych klatkach źródłowych. Narzędzie oblicza końcowy czas bez odczytywania ani kodowania wideo.
+Po wstawieniu lub wycięciu ujęć ponownie wykorzystaj napisy i znaczniki recenzji. Polecenie lokalnie stosuje listę montażową bez otwierania ani kodowania wideo.
 
-Po instalacji wypróbuj przykład ze sklonowanego repozytorium:
+Instalacja i pierwsze użycie
+----------------------------
+Wymagany Python 3.11 lub nowszy. W środowisku wirtualnym użyj `python -m pip install .` w katalogu źródłowym albo `python -m pip install ./FILE.whl` dla pobranego wheel. Przykłady są w archiwum i repozytorium.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-Wynik pokazuje, które napisy zostały przesunięte, podzielone lub usunięte. Znaczniki w usuniętych klatkach pozostają w raporcie. Przed przekazaniem materiału sprawdź podzielone segmenty napisów.
+Użyj własnych zmian
+-------------------
+Plan zawiera `fps`, `source_frames` i listę zmian z polami `at`, `remove` i `insert`. Pozycje oryginalnych klatek liczone są od zera. Ułamkową liczbę klatek na sekundę zapisz jako ciąg w cudzysłowie, np. `"30000/1001"`. Pierwsze wydanie obsługuje płaską oś czasu, jedną liczbę klatek na sekundę i prędkość 1×.
 
-Instrukcje instalacji, format zmian i wyszukiwanie klatek znajdziesz w README.txt.
+Z `-o` stdout zawiera raport JSON. Bez `-o` stdout zawiera SRT, a stderr raport. Sprawdź podzielone lub przycięte napisy. `--force` służy tylko do zastępowania istniejącego pliku. `cue-conform point examples/edits.json 600 --reverse` sprawdza pochodzenie klatki wyjściowej.

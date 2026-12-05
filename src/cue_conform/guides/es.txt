@@ -1,12 +1,15 @@
 Cue Conform
 
-Al insertar o quitar metraje, reutiliza tu archivo SRT y los marcadores existentes. Describe las ediciones en fotogramas del material de origen. La herramienta calcula la temporización final sin leer ni codificar el video.
+Reutiliza los subtítulos y marcadores de revisión existentes después de insertar o cortar metraje. El comando aplica localmente tu lista de ediciones sin abrir ni codificar el video.
 
-Prueba el ejemplo de un repositorio clonado después de la instalación:
+Instalación y prueba
+Requiere Python 3.11 o posterior. En un entorno virtual, usa `python -m pip install .` desde el directorio de código fuente, o `python -m pip install ./FILE.whl` con un wheel descargado. Los archivos de ejemplo están en el archivo de código fuente y en el repositorio.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-El resultado muestra qué subtítulos se movieron, dividieron o eliminaron. Los marcadores de los fotogramas eliminados se conservan en el informe. Revisa los subtítulos divididos antes de entregar el trabajo.
+Usa tus ediciones
+El plan de edición contiene `fps`, `source_frames` y una lista de ediciones con `at`, `remove` e `insert`. Usa posiciones de frame originales basadas en cero. Una frecuencia de fotogramas fraccionaria debe escribirse como una cadena entre comillas, por ejemplo, `"30000/1001"`. La primera versión solo admite una línea de tiempo plana, una frecuencia de fotogramas y velocidad 1×.
 
-Consulta README.txt para la instalación, el formato de edición y la búsqueda de fotogramas.
+Cuando se incluye `-o`, stdout contiene el informe JSON. Sin `-o`, stdout contiene SRT y stderr contiene el informe. Revisa los subtítulos divididos o recortados antes de entregarlos. Usa `--force` solo para reemplazar un archivo de salida existente. Ejecuta `cue-conform point examples/edits.json 600 --reverse` para comprobar de dónde procede un frame de salida.

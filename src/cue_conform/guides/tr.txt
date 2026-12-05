@@ -1,12 +1,18 @@
 Cue Conform
+===========
 
-Görüntü eklediğinizde veya çıkardığınızda mevcut SRT dosyanızı ve inceleme işaretçilerinizi yeniden kullanın. Düzenlemeleri kaynak görüntünün özgün kareleri cinsinden tanımlayın. Araç, videoyu okumadan veya kodlamadan son zamanlamayı hesaplar.
+Görüntü ekledikten veya kestiğinizde mevcut altyazıları ve inceleme işaretlerini yeniden kullanın. Komut, videoyu açmadan veya yeniden kodlamadan düzenleme listenizi yerel olarak uygular.
 
-Kurulumdan sonra klonlanmış depodaki örneği deneyin:
+Kurulum ve deneme
+-----------------
+Python 3.11 veya üzeri gerekir. Sanal ortamda kaynak dizininden `python -m pip install .` komutunu ya da indirilmiş bir wheel ile `python -m pip install ./FILE.whl` komutunu kullanın. Örnek dosyalar kaynak arşivinde ve depoda bulunur.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-Çıktıda hangi altyazıların taşındığı, bölündüğü veya kaldırıldığı gösterilir. Çıkarılan karelerdeki işaretçiler raporda korunur. Teslim etmeden önce bölünmüş altyazı parçalarını gözden geçirin.
+Düzenlemelerinizi kullanın
+--------------------------
+Düzenleme planı `fps`, `source_frames` alanlarını ve `at`, `remove`, `insert` alanlarına sahip düzenlemelerin listesini içerir. Kaynakta sıfırdan başlayan kare konumlarını kullanın. Kesirli kare hızı, örneğin `"30000/1001"` gibi tırnak içine alınmış bir dize olmalıdır. İlk sürüm, tek kare hızlı ve 1× hızında tek bir düz zaman çizelgesini işler.
 
-Kurulum, düzenleme biçimi ve kare bulma için README.txt dosyasına bakın.
+`-o` kullanıldığında stdout JSON raporunu içerir. `-o` olmadan stdout SRT'yi, stderr ise raporu içerir. Teslim etmeden önce bölünmüş veya kısaltılmış altyazıları gözden geçirin. Mevcut bir çıktı dosyasını değiştirmek için `--force` seçeneğini kullanın. Bir çıktı karesinin nereden geldiğini denetlemek için `cue-conform point examples/edits.json 600 --reverse` komutunu çalıştırın.

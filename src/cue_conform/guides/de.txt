@@ -1,12 +1,18 @@
 Cue Conform
+===========
 
-Wenn du Videomaterial einfügst oder entfernst, verwende deine vorhandene SRT-Datei und die Markierungen weiter. Beschreibe die Bearbeitungen in den ursprünglichen Quellframes. Das Tool berechnet das endgültige Timing, ohne das Video zu lesen oder zu kodieren.
+Verwenden Sie vorhandene Untertitel und Prüfmarkierungen weiter, nachdem Sie Material eingefügt oder geschnitten haben. Der Befehl wendet die Schnittliste lokal an, ohne Video zu öffnen oder zu kodieren.
 
-Probiere nach der Installation das Beispiel aus einem geklonten Repository aus:
+Installieren und ausprobieren
+-----------------------------
+Erfordert Python 3.11 oder neuer. Installieren Sie in einer virtuellen Umgebung aus dem Quellverzeichnis mit `python -m pip install .` oder mit einem heruntergeladenen Wheel per `python -m pip install ./FILE.whl`. Beispiele liegen im Quellarchiv und Repository.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-Die Ausgabe zeigt, welche Untertitel verschoben, geteilt oder entfernt wurden. Markierungen in entfernten Frames bleiben im Bericht erhalten. Prüfe geteilte Untertitel vor der Abgabe.
+Eigene Schnitte verwenden
+-------------------------
+Der Schnittplan enthält `fps`, `source_frames` und eine Schnittliste mit `at`, `remove` und `insert`. Verwenden Sie ursprüngliche Frame-Positionen ab null. Eine gebrochene Bildrate muss als Zeichenfolge in Anführungszeichen stehen, etwa `"30000/1001"`. Die erste Version unterstützt eine einzelne flache Timeline mit einer Bildrate und Geschwindigkeit 1×.
 
-Installationsanleitung, Bearbeitungsformat und Frame-Suche findest du in README.txt.
+Mit `-o` enthält stdout den JSON-Bericht. Ohne `-o` enthält stdout SRT und stderr den Bericht. Prüfen Sie geteilte oder gekürzte Cues vor der Ausgabe. Verwenden Sie `--force` nur zum Ersetzen einer vorhandenen Ausgabedatei. `cue-conform point examples/edits.json 600 --reverse` prüft, aus welchem Quellframe ein Ausgabeframe stammt.

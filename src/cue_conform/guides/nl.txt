@@ -1,12 +1,18 @@
-Cue Conform
+Cues aanpassen
+==============
 
-Als je beeldmateriaal toevoegt of verwijdert, gebruik je bestaande SRT-bestand en markeringen opnieuw. Beschrijf bewerkingen in frames van het oorspronkelijke bronmateriaal. De tool berekent de uiteindelijke timing zonder de video te lezen of te coderen.
+Gebruik bestaande ondertitels en controlemarkeringen opnieuw nadat je beeldmateriaal hebt ingevoegd of geknipt. Het commando past je bewerkingslijst lokaal toe zonder de video te openen of te coderen.
 
-Probeer na installatie het voorbeeld uit een gekloonde repository:
+Installeren en proberen
+-----------------------
+Vereist Python 3.11 of hoger. Gebruik in een virtuele omgeving `python -m pip install .` vanuit de bronmap, of `python -m pip install ./FILE.whl` met een gedownloade wheel. De voorbeeldbestanden staan in het bronarchief en de repository.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-De uitvoer laat zien welke ondertitels zijn verplaatst, gesplitst of verwijderd. Markeringen in verwijderde frames blijven in het rapport staan. Controleer gesplitste ondertitels vóór oplevering.
+Je bewerkingen gebruiken
+------------------------
+Het bewerkingsplan bevat `fps`, `source_frames` en een lijst bewerkingen met `at`, `remove` en `insert`. Gebruik oorspronkelijke frameposities die bij nul beginnen. Een fractionele framerate moet een tekenreeks tussen aanhalingstekens zijn, bijvoorbeeld `"30000/1001"`. De eerste release ondersteunt één vlakke tijdlijn met één framerate en snelheid 1×.
 
-Zie README.txt voor installatie, het bewerkingsformaat en het opzoeken van frames.
+Als `-o` is opgegeven, bevat stdout het JSON-rapport. Zonder `-o` bevat stdout SRT en stderr het rapport. Controleer gesplitste of ingekorte cues vóór oplevering. Gebruik `--force` alleen om een bestaand uitvoerbestand te vervangen. Voer `cue-conform point examples/edits.json 600 --reverse` uit om te controleren van welk bronframe een uitvoerframe afkomstig is.

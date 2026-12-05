@@ -1,12 +1,18 @@
 Cue Conform
+===========
 
-When you insert or remove footage, reuse your existing SRT and review markers. Describe edits in original source frames. The tool calculates the final timing without reading or encoding video.
+Reuse existing subtitles and review markers after inserting or cutting footage. The command applies your edit list locally without opening or encoding video.
 
-Try the sample from a clone after installation:
+Install and try
+---------------
+Requires Python 3.11 or later. Use `python -m pip install .` from the source directory in a virtual environment, or `python -m pip install ./FILE.whl` with a downloaded wheel. The sample files are in the source archive and repository.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-Output shows which subtitles were moved, split, or removed. Markers in removed frames are kept in the report. Review the split cues before delivery.
+Use your edits
+--------------
+The edit plan contains `fps`, `source_frames`, and a list of edits with `at`, `remove`, and `insert`. Use original zero-based frame positions. A fractional frame rate must be a quoted string, for example `"30000/1001"`. The first release handles a single flat timeline with one frame rate and speed 1×.
 
-See README.txt for installation, the edit format, and frame lookup.
+When `-o` is present, stdout contains the JSON report. Without `-o`, stdout contains SRT and stderr contains the report. Review split or trimmed cues before delivery. Use `--force` only to replace an existing output file. Use `cue-conform point examples/edits.json 600 --reverse` to check where an output frame came from.

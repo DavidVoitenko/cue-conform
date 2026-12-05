@@ -1,12 +1,18 @@
 Cue Conform
+===========
 
-Lorsque vous insérez ou supprimez des séquences vidéo, réutilisez votre fichier SRT et vos marqueurs existants. Décrivez les modifications en images de la source d’origine. L’outil calcule le minutage final sans lire ni encoder la vidéo.
+Réutilisez les sous-titres et marqueurs de révision existants après avoir inséré ou coupé des séquences. La commande applique localement la liste de montage, sans ouvrir ni encoder de vidéo.
 
-Essayez l’exemple depuis un dépôt cloné après l’installation :
+Installer et essayer
+--------------------
+Python 3.11 ou ultérieur est requis. Dans un environnement virtuel, installez depuis le répertoire source avec `python -m pip install .`, ou avec un fichier wheel téléchargé via `python -m pip install ./FILE.whl`. Les exemples sont dans l’archive source et le dépôt.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-La sortie indique quels sous-titres ont été déplacés, scindés ou supprimés. Les marqueurs des images supprimées sont conservés dans le rapport. Vérifiez les sous-titres scindés avant la livraison.
+Utiliser vos modifications
+--------------------------
+Le plan contient `fps`, `source_frames` et une liste de modifications avec `at`, `remove` et `insert`. Utilisez les positions d’image d’origine, indexées à partir de zéro. Une fréquence fractionnaire doit être une chaîne entre guillemets, par exemple `"30000/1001"`. La première version prend en charge une timeline plate unique, une seule fréquence d’images et une vitesse de 1×.
 
-Consultez README.txt pour l’installation, le format des modifications et la recherche d’images.
+Avec `-o`, stdout contient le rapport JSON. Sans `-o`, stdout contient le SRT et stderr le rapport. Vérifiez les séquences coupées ou raccourcies avant livraison. Utilisez `--force` uniquement pour remplacer un fichier existant. `cue-conform point examples/edits.json 600 --reverse` vérifie de quelle image source provient une image de sortie.

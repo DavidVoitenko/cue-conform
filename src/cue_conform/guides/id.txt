@@ -1,12 +1,18 @@
 Cue Conform
+===========
 
-Saat Anda menyisipkan atau menghapus cuplikan, gunakan kembali file SRT dan penanda tinjauan yang sudah ada. Jelaskan penyuntingan dalam satuan frame sumber asli. Alat menghitung waktu akhir tanpa membaca atau mengenkode video.
+Gunakan kembali subtitle dan penanda tinjauan yang sudah ada setelah menyisipkan atau memotong footage. Perintah ini menerapkan daftar edit secara lokal tanpa membuka atau mengodekan video.
 
-Coba contoh dari repositori hasil kloning setelah instalasi:
+Instal dan coba
+---------------
+Memerlukan Python 3.11 atau yang lebih baru. Gunakan `python -m pip install .` dari direktori sumber di lingkungan virtual, atau `python -m pip install ./FILE.whl` untuk wheel yang diunduh. File contoh tersedia di arsip sumber dan repositori.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-Keluaran menunjukkan subtitle mana yang dipindahkan, dipecah, atau dihapus. Penanda pada frame yang dihapus tetap disertakan dalam laporan. Tinjau cue subtitle yang dipecah sebelum menyerahkan hasil.
+Gunakan edit Anda
+-----------------
+Rencana edit berisi `fps`, `source_frames`, dan daftar edit dengan `at`, `remove`, dan `insert`. Gunakan posisi frame asli yang dihitung mulai dari nol. Frame rate pecahan harus berupa string yang diapit tanda kutip, misalnya `"30000/1001"`. Rilis pertama menangani satu timeline datar dengan satu frame rate dan kecepatan 1×.
 
-Lihat README.txt untuk petunjuk instalasi, format penyuntingan, dan pencarian frame.
+Jika `-o` digunakan, stdout berisi laporan JSON. Tanpanya, stdout berisi SRT dan stderr berisi laporan. Tinjau cue yang dipecah atau dipangkas sebelum diserahkan. Gunakan `--force` hanya untuk mengganti file output yang sudah ada. Gunakan `cue-conform point examples/edits.json 600 --reverse` untuk memeriksa asal frame output.

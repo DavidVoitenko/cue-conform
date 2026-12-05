@@ -1,6 +1,12 @@
 CUE CONFORM
 ===========
 
+Download the wheel or source archive from the latest release.
+  https://github.com/DavidVoitenko/cue-conform/releases/latest
+
+Read the full guides in 15 languages.
+  https://github.com/DavidVoitenko/cue-conform/tree/main/src/cue_conform/guides
+
 Keep existing SRT timings and frame-based review markers useful after edits.
 Cue Conform applies a small edit list without opening or encoding video. Its
 frame map is suitable for a local script or a render and review pipeline.
@@ -8,6 +14,9 @@ frame map is suitable for a local script or a render and review pipeline.
 Install and try
 ---------------
 Requires Python 3.11 or later. Run inside a Python virtual environment.
+To install a downloaded wheel, use `python -m pip install ./FILE.whl`.
+Replace FILE.whl with the downloaded filename.
+The repository and source archive contain the example files.
 
   git clone https://github.com/DavidVoitenko/cue-conform.git
   cd cue-conform
@@ -37,6 +46,12 @@ handles flat 1× timelines with one frame rate.
 
 Output and review
 -----------------
+Save the review report while writing a separate SRT file.
+
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt > review.json
+
+For a repeated run, choose a new output name or use --force deliberately.
+
 SRT is UTF-8. Saving with -o prints a JSON report to stdout. Without -o, SRT
 is printed to stdout and the report to stderr. Subtitle text is kept, and
 cues are clipped to the source timeline. Insertions can split a cue. Review the

@@ -1,12 +1,18 @@
 Cue Conform
+===========
 
-När du lägger till eller tar bort videomaterial återanvänder du din befintliga SRT-fil och dina markörer. Beskriv redigeringarna i den ursprungliga källans bildrutor. Verktyget beräknar den slutliga tidsangivelsen utan att läsa eller koda om videon.
+Återanvänd befintliga undertexter och granskningsmarkörer efter att du har lagt till eller klippt bort film. Kommandot tillämpar din redigeringslista lokalt utan att öppna eller koda om video.
 
-Prova exemplet från en klonad kodkopia efter installationen:
+Installera och prova
+--------------------
+Kräver Python 3.11 eller senare. Använd `python -m pip install .` från källkatalogen i en virtuell miljö, eller `python -m pip install ./FILE.whl` med ett hämtat wheel. Exempelfilerna finns i källarkivet och repot.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-Utdata visar vilka undertexter som flyttades, delades eller togs bort. Markörer i borttagna bildrutor finns kvar i rapporten. Granska delade undertexter före leverans.
+Använd dina redigeringar
+------------------------
+Redigeringsplanen innehåller `fps`, `source_frames` och en lista med redigeringar som har `at`, `remove` och `insert`. Använd ursprungliga bildrutepositioner, räknade från noll. En bildfrekvens som är ett bråktal måste anges som en citerad sträng, till exempel `"30000/1001"`. Den första versionen stöder en enda oförgrenad tidslinje med en bildfrekvens och hastigheten 1×.
 
-Se README.txt för installation, redigeringsformat och bildrutesökning.
+När `-o` anges innehåller stdout JSON-rapporten. Utan `-o` innehåller stdout SRT och stderr rapporten. Granska delade eller trimmade undertexter före leverans. Använd `--force` endast för att ersätta en befintlig utdatafil. Använd `cue-conform point examples/edits.json 600 --reverse` för att kontrollera varifrån en utdata bildruta kommer.

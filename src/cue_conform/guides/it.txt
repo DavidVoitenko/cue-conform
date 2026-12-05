@@ -1,12 +1,18 @@
-Cue Conform
+Adattamento dei cue
+===================
 
-Quando inserisci o rimuovi filmati, riutilizza il file SRT e i marcatori esistenti. Descrivi le modifiche in fotogrammi della sorgente originale. Lo strumento calcola la temporizzazione finale senza leggere né codificare il video.
+Riutilizza i sottotitoli e gli indicatori di revisione esistenti dopo aver inserito o tagliato delle riprese. Il comando applica localmente l'elenco delle modifiche senza aprire né codificare il video.
 
-Dopo l’installazione, prova l’esempio da un repository clonato:
+Installazione e prova
+---------------------
+Richiede Python 3.11 o versioni successive. In un ambiente virtuale, usa `python -m pip install .` dalla directory sorgente, oppure `python -m pip install ./FILE.whl` con un wheel scaricato. I file di esempio si trovano nell'archivio sorgente e nel repository.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-L’output indica quali sottotitoli sono stati spostati, divisi o rimossi. I marcatori nei fotogrammi rimossi vengono mantenuti nel rapporto. Controlla i sottotitoli divisi prima della consegna.
+Usa le tue modifiche
+--------------------
+Il piano di montaggio contiene `fps`, `source_frames` e un elenco di modifiche con `at`, `remove` e `insert`. Usa le posizioni dei fotogrammi originali, a partire da zero. Una frequenza fotogrammi frazionaria deve essere una stringa tra virgolette, per esempio `"30000/1001"`. La prima release gestisce una singola timeline piatta con un'unica frequenza fotogrammi e velocità 1×.
 
-Consulta README.txt per l’installazione, il formato delle modifiche e la ricerca dei fotogrammi.
+Quando è presente `-o`, stdout contiene il rapporto JSON. Senza `-o`, stdout contiene SRT e stderr contiene il rapporto. Controlla i cue divisi o accorciati prima della consegna. Usa `--force` solo per sostituire un file di output esistente. Esegui `cue-conform point examples/edits.json 600 --reverse` per verificare da quale fotogramma sorgente proviene un fotogramma di output.

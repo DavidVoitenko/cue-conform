@@ -1,12 +1,15 @@
 Cue Conform
 
-Ao inserir ou remover trechos de vídeo, reutilize o SRT e os marcadores existentes. Descreva as edições em quadros do material de origem. A ferramenta calcula a temporização final sem ler nem codificar o vídeo.
+Reutilize as legendas e os marcadores de revisão existentes depois de inserir ou cortar trechos de vídeo. O comando aplica localmente sua lista de edições sem abrir nem codificar o vídeo.
 
-Experimente o exemplo de um repositório clonado após a instalação:
+Instalação e teste
+Requer Python 3.11 ou posterior. Em um ambiente virtual, use `python -m pip install .` a partir do diretório do código-fonte ou `python -m pip install ./FILE.whl` com um wheel baixado. Os arquivos de exemplo estão no arquivo de código-fonte e no repositório.
+
   cue-conform map examples/edits.json
   cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
   cue-conform markers examples/edits.json examples/markers.json
 
-A saída mostra quais legendas foram movidas, divididas ou removidas. Os marcadores nos quadros removidos são mantidos no relatório. Revise as legendas divididas antes da entrega.
+Use suas edições
+O plano de edição contém `fps`, `source_frames` e uma lista de edições com `at`, `remove` e `insert`. Use posições originais de frame, começando em zero. Uma taxa de quadros fracionária deve ser uma string entre aspas, por exemplo, `"30000/1001"`. A primeira versão aceita uma linha do tempo simples, com uma única taxa de quadros e velocidade 1×.
 
-Consulte README.txt para ver a instalação, o formato das edições e a busca por quadros.
+Quando `-o` está presente, stdout contém o relatório JSON. Sem `-o`, stdout contém SRT e stderr contém o relatório. Revise as legendas divididas ou encurtadas antes da entrega. Use `--force` somente para substituir um arquivo de saída existente. Execute `cue-conform point examples/edits.json 600 --reverse` para verificar de qual frame de saída veio.
