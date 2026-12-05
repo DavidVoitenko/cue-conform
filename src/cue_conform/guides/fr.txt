@@ -1,0 +1,12 @@
+Cue Conform
+
+Lorsque vous insérez ou supprimez des séquences vidéo, réutilisez votre fichier SRT et vos marqueurs existants. Décrivez les modifications en images de la source d’origine. L’outil calcule le minutage final sans lire ni encoder la vidéo.
+
+Essayez l’exemple depuis un dépôt cloné après l’installation :
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+La sortie indique quels sous-titres ont été déplacés, scindés ou supprimés. Les marqueurs des images supprimées sont conservés dans le rapport. Vérifiez les sous-titres scindés avant la livraison.
+
+Consultez README.txt pour l’installation, le format des modifications et la recherche d’images.

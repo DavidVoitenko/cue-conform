@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cue-conform"
+dynamic = ["version"]
+description = "Move subtitles and review markers through frame-based timeline edits"
+readme = "README.txt"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Davyd Voitenko"}]
+
+[project.scripts]
+cue-conform = "cue_conform.cli:main"
+
+[project.urls]
+Repository = "https://github.com/DavidVoitenko/cue-conform"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"cue_conform.guides" = ["*.txt"]
+
+[tool.setuptools.dynamic]
+version = {attr = "cue_conform.__version__"}

@@ -1,0 +1,12 @@
+Cue Conform
+
+Saat Anda menyisipkan atau menghapus cuplikan, gunakan kembali file SRT dan penanda tinjauan yang sudah ada. Jelaskan penyuntingan dalam satuan frame sumber asli. Alat menghitung waktu akhir tanpa membaca atau mengenkode video.
+
+Coba contoh dari repositori hasil kloning setelah instalasi:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+Keluaran menunjukkan subtitle mana yang dipindahkan, dipecah, atau dihapus. Penanda pada frame yang dihapus tetap disertakan dalam laporan. Tinjau cue subtitle yang dipecah sebelum menyerahkan hasil.
+
+Lihat README.txt untuk petunjuk instalasi, format penyuntingan, dan pencarian frame.

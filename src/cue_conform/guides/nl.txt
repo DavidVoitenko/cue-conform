@@ -1,0 +1,12 @@
+Cue Conform
+
+Als je beeldmateriaal toevoegt of verwijdert, gebruik je bestaande SRT-bestand en markeringen opnieuw. Beschrijf bewerkingen in frames van het oorspronkelijke bronmateriaal. De tool berekent de uiteindelijke timing zonder de video te lezen of te coderen.
+
+Probeer na installatie het voorbeeld uit een gekloonde repository:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+De uitvoer laat zien welke ondertitels zijn verplaatst, gesplitst of verwijderd. Markeringen in verwijderde frames blijven in het rapport staan. Controleer gesplitste ondertitels vóór oplevering.
+
+Zie README.txt voor installatie, het bewerkingsformaat en het opzoeken van frames.

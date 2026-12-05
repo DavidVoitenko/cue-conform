@@ -1,0 +1,12 @@
+Cue Conform
+
+Wenn du Videomaterial einfügst oder entfernst, verwende deine vorhandene SRT-Datei und die Markierungen weiter. Beschreibe die Bearbeitungen in den ursprünglichen Quellframes. Das Tool berechnet das endgültige Timing, ohne das Video zu lesen oder zu kodieren.
+
+Probiere nach der Installation das Beispiel aus einem geklonten Repository aus:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+Die Ausgabe zeigt, welche Untertitel verschoben, geteilt oder entfernt wurden. Markierungen in entfernten Frames bleiben im Bericht erhalten. Prüfe geteilte Untertitel vor der Abgabe.
+
+Installationsanleitung, Bearbeitungsformat und Frame-Suche findest du in README.txt.

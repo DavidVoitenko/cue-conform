@@ -1,0 +1,12 @@
+Cue Conform
+
+När du lägger till eller tar bort videomaterial återanvänder du din befintliga SRT-fil och dina markörer. Beskriv redigeringarna i den ursprungliga källans bildrutor. Verktyget beräknar den slutliga tidsangivelsen utan att läsa eller koda om videon.
+
+Prova exemplet från en klonad kodkopia efter installationen:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+Utdata visar vilka undertexter som flyttades, delades eller togs bort. Markörer i borttagna bildrutor finns kvar i rapporten. Granska delade undertexter före leverans.
+
+Se README.txt för installation, redigeringsformat och bildrutesökning.

@@ -1,0 +1,11 @@
+1
+00:00:02,000 --> 00:00:04,500
+An earlier cue stays in place.
+
+2
+00:00:10,100 --> 00:00:10,900
+This cue is inside a cut.
+
+3
+00:00:20,000 --> 00:00:22,000
+This cue crosses the new insert.

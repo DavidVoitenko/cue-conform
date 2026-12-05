@@ -1,0 +1,12 @@
+Cue Conform
+
+Al insertar o quitar metraje, reutiliza tu archivo SRT y los marcadores existentes. Describe las ediciones en fotogramas del material de origen. La herramienta calcula la temporización final sin leer ni codificar el video.
+
+Prueba el ejemplo de un repositorio clonado después de la instalación:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+El resultado muestra qué subtítulos se movieron, dividieron o eliminaron. Los marcadores de los fotogramas eliminados se conservan en el informe. Revisa los subtítulos divididos antes de entregar el trabajo.
+
+Consulta README.txt para la instalación, el formato de edición y la búsqueda de fotogramas.

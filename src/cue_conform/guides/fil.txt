@@ -1,0 +1,12 @@
+Cue Conform
+
+Kapag nagpasok o nag-alis ka ng footage, gamitin muli ang dati mong SRT at mga marker para sa pagsusuri. Ilarawan ang mga edit batay sa orihinal na mga source frame. Kinakalkula ng tool ang huling timing nang hindi binabasa o ini-encode ang video.
+
+Subukan ang sample mula sa na-clone na repository pagkatapos mag-install:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+Ipinapakita ng output kung aling mga subtitle ang inilipat, hinati, o inalis. Nananatili sa ulat ang mga marker sa mga frame na inalis. Suriin ang mga nahating subtitle cue bago ihatid ang output.
+
+Tingnan ang README.txt para sa pag-install, format ng edit, at paghahanap ng frame.

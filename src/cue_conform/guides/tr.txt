@@ -1,0 +1,12 @@
+Cue Conform
+
+Görüntü eklediğinizde veya çıkardığınızda mevcut SRT dosyanızı ve inceleme işaretçilerinizi yeniden kullanın. Düzenlemeleri kaynak görüntünün özgün kareleri cinsinden tanımlayın. Araç, videoyu okumadan veya kodlamadan son zamanlamayı hesaplar.
+
+Kurulumdan sonra klonlanmış depodaki örneği deneyin:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+Çıktıda hangi altyazıların taşındığı, bölündüğü veya kaldırıldığı gösterilir. Çıkarılan karelerdeki işaretçiler raporda korunur. Teslim etmeden önce bölünmüş altyazı parçalarını gözden geçirin.
+
+Kurulum, düzenleme biçimi ve kare bulma için README.txt dosyasına bakın.

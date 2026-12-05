@@ -1,0 +1,8 @@
+{
+  "fps": 30,
+  "source_frames": 900,
+  "edits": [
+    {"at": 300, "remove": 60, "insert": 0},
+    {"at": 630, "remove": 0, "insert": 90}
+  ]
+}

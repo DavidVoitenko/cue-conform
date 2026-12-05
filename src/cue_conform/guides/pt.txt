@@ -1,0 +1,12 @@
+Cue Conform
+
+Ao inserir ou remover trechos de vídeo, reutilize o SRT e os marcadores existentes. Descreva as edições em quadros do material de origem. A ferramenta calcula a temporização final sem ler nem codificar o vídeo.
+
+Experimente o exemplo de um repositório clonado após a instalação:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+A saída mostra quais legendas foram movidas, divididas ou removidas. Os marcadores nos quadros removidos são mantidos no relatório. Revise as legendas divididas antes da entrega.
+
+Consulte README.txt para ver a instalação, o formato das edições e a busca por quadros.

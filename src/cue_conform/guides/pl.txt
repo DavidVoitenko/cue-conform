@@ -1,0 +1,12 @@
+Cue Conform
+
+Po wstawieniu lub usunięciu ujęć ponownie wykorzystaj istniejący plik SRT i znaczniki kontrolne. Opisuj zmiany w oryginalnych klatkach źródłowych. Narzędzie oblicza końcowy czas bez odczytywania ani kodowania wideo.
+
+Po instalacji wypróbuj przykład ze sklonowanego repozytorium:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+Wynik pokazuje, które napisy zostały przesunięte, podzielone lub usunięte. Znaczniki w usuniętych klatkach pozostają w raporcie. Przed przekazaniem materiału sprawdź podzielone segmenty napisów.
+
+Instrukcje instalacji, format zmian i wyszukiwanie klatek znajdziesz w README.txt.

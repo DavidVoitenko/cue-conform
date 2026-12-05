@@ -1,0 +1,12 @@
+Cue Conform
+
+Quando inserisci o rimuovi filmati, riutilizza il file SRT e i marcatori esistenti. Descrivi le modifiche in fotogrammi della sorgente originale. Lo strumento calcola la temporizzazione finale senza leggere né codificare il video.
+
+Dopo l’installazione, prova l’esempio da un repository clonato:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+L’output indica quali sottotitoli sono stati spostati, divisi o rimossi. I marcatori nei fotogrammi rimossi vengono mantenuti nel rapporto. Controlla i sottotitoli divisi prima della consegna.
+
+Consulta README.txt per l’installazione, il formato delle modifiche e la ricerca dei fotogrammi.

@@ -1,0 +1,2 @@
+recursive-include examples *.json *.srt
+recursive-include tests *.py

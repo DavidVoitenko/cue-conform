@@ -1,0 +1,12 @@
+Cue Conform
+
+When you insert or remove footage, reuse your existing SRT and review markers. Describe edits in original source frames. The tool calculates the final timing without reading or encoding video.
+
+Try the sample from a clone after installation:
+  cue-conform map examples/edits.json
+  cue-conform subtitles examples/edits.json examples/source.srt -o final.srt
+  cue-conform markers examples/edits.json examples/markers.json
+
+Output shows which subtitles were moved, split, or removed. Markers in removed frames are kept in the report. Review the split cues before delivery.
+
+See README.txt for installation, the edit format, and frame lookup.
