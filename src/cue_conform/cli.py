@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from importlib.resources import files
 from pathlib import Path
@@ -41,14 +42,16 @@ def _json(value: object) -> str:
 
 def _write_output(path: Path, text: str, *, force: bool) -> None:
     if not force:
-        with path.open("xb") as output:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
             try:
-                output.write(text.encode("utf-8"))
-                output.flush()
-            except BaseException:
-                output.close()
-                path.unlink(missing_ok=True)
-                raise
+                with os.fdopen(fd, "wb", closefd=False) as output:
+                    output.write(text.encode("utf-8"))
+            finally:
+                os.close(fd)
+        except BaseException:
+            path.unlink(missing_ok=True)
+            raise
         return
     temporary = None
     try:

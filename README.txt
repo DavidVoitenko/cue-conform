@@ -44,6 +44,9 @@ split and trimmed cues before delivery. The report lists each affected cue,
 its original number and time, output intervals, and the reason it changed.
 Counts also include fragments too short for SRT millisecond precision.
 
+With -o, Cue Conform requests owner-only access for new files. On filesystems
+without POSIX permissions, access depends on the system and mount settings.
+
 Marker input is a JSON array with a unique string id, integer frame, and
 optional text label. Output keeps removed markers with a null output_frame.
 The point and map commands also distinguish output inserts from source footage.
@@ -56,3 +59,6 @@ The frame mapping comes from the source-anchor approach used for inserting
 segments in the author's video production pipeline.
 
 MIT license. Published by Davyd Voitenko.
+
+The GitHub Actions python-source artifact is the distribution tarball. Its
+filesystem ownership and timestamps are normalized before upload.

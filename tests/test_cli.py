@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import stat
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -43,8 +44,14 @@ class CliTests(unittest.TestCase):
             original = source.read_bytes()
             output = source.with_name("final.srt")
             args = ("subtitles", SAMPLE / "edits.json", source, "-o")
-            status, report, _ = self.run_cli(*args, output)
+            previous_umask = os.umask(0o022)
+            try:
+                status, report, _ = self.run_cli(*args, output)
+            finally:
+                os.umask(previous_umask)
             self.assertEqual(status, 0)
+            if os.name == "posix":
+                self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o600)
             counts = json.loads(report)
             self.assertEqual(
                 (
